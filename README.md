@@ -72,11 +72,11 @@ Pré-requisito: **Python 3.10 ou superior** ([python.org](https://www.python.org
 ### 1. Obter o projeto
 
 ```bash
-git clone https://github.com/<seu-usuario>/gestao-frota-crea-ms.git
+git clone https://github.com/Ovando18/gestaodefrotacreams.git
 ```
 
 ```bash
-cd gestao-frota-crea-ms
+cd gestaodefrotacreams
 ```
 
 ### 2. Criar e ativar um ambiente virtual
@@ -143,7 +143,7 @@ baixar a frota atual já no formato de importação.
 ## Estrutura do projeto
 
 ```
-gestao-frota-crea-ms/
+gestaodefrotacreams/
 ├── app.py                    # Ponto de entrada (navegação e layout)
 ├── logo fundo branco.png     # Logo oficial (adicionar) — ou em assets/
 ├── assets/
@@ -166,7 +166,7 @@ gestao-frota-crea-ms/
 
 ## Publicação no GitHub
 
-1. Crie um repositório vazio no GitHub (ex.: `gestao-frota-crea-ms`), sem README.
+1. Crie um repositório vazio no GitHub (ex.: `gestaodefrotacreams`), sem README.
 2. Na pasta do projeto, execute:
 
 ```bash
@@ -182,7 +182,7 @@ git commit -m "Gestão de Frota — Crea-MS"
 ```
 
 ```bash
-git remote add origin https://github.com/<seu-usuario>/gestao-frota-crea-ms.git
+git remote add origin https://github.com/Ovando18/gestaodefrotacreams.git
 ```
 
 ```bash

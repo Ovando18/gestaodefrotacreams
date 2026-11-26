@@ -1,0 +1,33 @@
+# Banco de dados local (criado automaticamente ao executar)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Streamlit (segredos locais)
+.streamlit/secrets.toml
+
+# Exportações geradas localmente
+*.xlsx
+!assets/*.xlsx
+~$*
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

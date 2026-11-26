@@ -75,31 +75,31 @@ def _valor_celula(valor: Any, formato: str | None) -> Any:
 def _cabecalho_documento(ws: Worksheet, titulo: str, subtitulo: str, n_colunas: int) -> int:
     """Escreve faixa de título e retorna a linha onde a tabela começa."""
     logo = logo_path()
-    col_texto = 1
+    off = 0  # linhas reservadas ao logo (acima do título, sem sobrepor o texto)
     if logo is not None:
         try:
             from openpyxl.drawing.image import Image as XLImage
 
             img = XLImage(str(logo))
             proporcao = img.width / img.height if img.height else 1
-            img.height = 48
-            img.width = int(48 * proporcao)
+            img.height = 50
+            img.width = int(50 * proporcao)
             ws.add_image(img, "A1")
-            ws.row_dimensions[1].height = 22
-            ws.row_dimensions[2].height = 22
-            col_texto = 3 if n_colunas >= 4 else 2
+            for r in (1, 2, 3):
+                ws.row_dimensions[r].height = 18
+            off = 3
         except Exception:  # Pillow ausente ou imagem inválida: segue sem logo
-            col_texto = 1
-    ws.cell(row=1, column=col_texto, value=titulo).font = _FONT_TITLE
-    ws.cell(row=2, column=col_texto, value=subtitulo).font = _FONT_SUB
+            off = 0
+    ws.cell(row=1 + off, column=1, value=titulo).font = _FONT_TITLE
+    ws.cell(row=2 + off, column=1, value=subtitulo).font = _FONT_SUB
     ws.cell(
-        row=3,
-        column=col_texto,
+        row=3 + off,
+        column=1,
         value=f"{config.APP_SUBTITLE} • Gerado em {datetime.now().strftime('%d/%m/%Y %H:%M')}",
     ).font = Font(color="64748B", size=9)
     for c in range(1, max(n_colunas, 1) + 1):
-        ws.cell(row=4, column=c).border = Border(bottom=Side(style="thick", color=DOURADO))
-    return 6
+        ws.cell(row=4 + off, column=c).border = Border(bottom=Side(style="thick", color=DOURADO))
+    return 6 + off
 
 
 def escrever_tabela(

@@ -23,10 +23,12 @@ PAGINAS = {
 
 
 def main() -> None:
+    favicon = config.ASSETS_DIR / "favicon.png"
     logo = logo_path()
+    icone = str(favicon) if favicon.is_file() else (str(logo) if logo else "🚘")
     st.set_page_config(
         page_title=config.APP_TITLE,
-        page_icon=str(logo) if logo else "🚘",
+        page_icon=icone,
         layout="wide",
         initial_sidebar_state="expanded",
     )

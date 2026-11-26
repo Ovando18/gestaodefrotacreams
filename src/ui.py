@@ -38,7 +38,7 @@ h1, h2, h3, h4 {{ color: var(--crea-azul); letter-spacing: -0.01em; }}
   padding: 0.9rem 1.3rem; margin-bottom: 1.2rem;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }}
-.crea-header img {{ height: 58px; width: auto; }}
+.crea-header img {{ height: 58px; width: auto; padding-right: 1.1rem; border-right: 1px solid var(--crea-borda); }}
 .crea-header .t1 {{ color: var(--crea-azul); font-size: 1.55rem; font-weight: 700; line-height: 1.15; }}
 .crea-header .t2 {{ color: var(--crea-muted); font-size: 0.92rem; margin-top: 0.15rem; }}
 .crea-header .pg {{ margin-left: auto; text-align: right; }}
@@ -48,7 +48,7 @@ h1, h2, h3, h4 {{ color: var(--crea-azul); letter-spacing: -0.01em; }}
 
 .crea-side-brand {{ text-align: center; padding: 0.3rem 0 0.8rem 0;
   border-bottom: 1px solid var(--crea-borda); margin-bottom: 0.8rem; }}
-.crea-side-brand img {{ max-width: 190px; width: 100%; }}
+.crea-side-brand img {{ max-width: 230px; width: 100%; height: auto; }}
 .crea-side-brand .t1 {{ color: var(--crea-azul); font-weight: 700; font-size: 1.05rem; margin-top: 0.4rem; }}
 .crea-side-brand .t2 {{ color: var(--crea-muted); font-size: 0.75rem; line-height: 1.25; }}
 
@@ -121,7 +121,7 @@ def sidebar_marca() -> None:
     st.sidebar.markdown(
         f"""<div class="crea-side-brand">{_logo_html()}
         <div class="t1">{html.escape(config.APP_TITLE)}</div>
-        <div class="t2">{html.escape(config.APP_SUBTITLE)}</div></div>""",
+        {"" if logo_path() else f'<div class="t2">{html.escape(config.APP_SUBTITLE)}</div>'}</div>""",
         unsafe_allow_html=True,
     )
     if logo_path() is None:
